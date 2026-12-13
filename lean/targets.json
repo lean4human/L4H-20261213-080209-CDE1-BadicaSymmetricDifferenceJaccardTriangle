@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-080209-CDE1-BadicaSymmetricDifferenceJaccardTriangle",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5820c86b2e2a35ac02eecb1f261462ad7a40f8d8c4042f75f880bdd047272997",
+      "source": {
+        "revision": "4db4c9ba3575feb55d2deb4460b497eff27e0182",
+        "path": "README.md",
+        "sha256": "2519254fe6026aec3476a5c99a6c34346c85c028d587ce17176e1916efb9e1b3",
+        "authors": [
+          "Costin Bădică",
+          "Amelia Bădică"
+        ],
+        "locator": "Page 12, Section Eight, third bullet, Arbitrary lattices for submodular valuations.",
+        "prior_credit": "The authors proved the triangle inequality for sectionally complemented distributive lattices in Theorem Three. Trureturing gave a six-element counterexample valid for every admissible complement assignment."
+      },
+      "reading": {
+        "en": {
+          "statement": "For an admissible complement assignment with upper-bound-independent differences, take any $U\\ge A\\vee B$ and define\n$$\nD_U(A,B)=A\\wedge\\kappa_U(B),\\qquad A\\mathbin{\\Delta}B=D_U(A,B)\\vee D_U(B,A).\n$$\n\nThe symmetric-difference Jaccard formula is\n$$\nd_{f,\\Delta}(A,B)=\n\\begin{cases}\n0 & \\text{if } A=B=\\bot,\\\\\n\\dfrac{f(A\\mathbin{\\Delta}B)}{f(A\\vee B)} & \\text{otherwise}.\n\\end{cases}\n$$\n\nWhenever there is an admissible assignment with upper-bound-independent differences, does there exist such an assignment for which\n$$\nd_{f,\\Delta}(A,C)\\le d_{f,\\Delta}(A,B)+d_{f,\\Delta}(B,C)\n$$\nfor every $A,B,C\\in L$ and every allowed upper bound on each of the three pairs?",
+          "title": "The symmetric-difference Jaccard triangle inequality on arbitrary lattices",
+          "value": "The question tests whether submodular valuations give a Jaccard triangle inequality when the symmetric difference is defined by complements and distributivity is dropped."
+        },
+        "zh": {
+          "statement": "给定一个容许的补元选择族，其有序差与上界无关。取任意 $U\\ge A\\vee B$，定义\n$$\nD_U(A,B)=A\\wedge\\kappa_U(B),\\qquad A\\mathbin{\\Delta}B=D_U(A,B)\\vee D_U(B,A).\n$$\n\n对称差型 Jaccard 公式为\n$$\nd_{f,\\Delta}(A,B)=\n\\begin{cases}\n0 & \\text{若 } A=B=\\bot,\\\\\n\\dfrac{f(A\\mathbin{\\Delta}B)}{f(A\\vee B)} & \\text{其余情形}.\n\\end{cases}\n$$\n\n只要存在一个使有序差与上界无关的容许选择族，是否就能选出这样的选择族，使得对任意 $A,B,C\\in L$ 及三对元素各自的任意允许上界，都有\n$$\nd_{f,\\Delta}(A,C)\\le d_{f,\\Delta}(A,B)+d_{f,\\Delta}(B,C)?\n$$",
+          "title": "任意格上对称差型 Jaccard 距离的三角不等式",
+          "value": "本题考察用补元定义对称差时，次模赋值能否在去掉分配律的格上保证 Jaccard 三角不等式。"
+        }
+      }
+    }
+  }
 }
