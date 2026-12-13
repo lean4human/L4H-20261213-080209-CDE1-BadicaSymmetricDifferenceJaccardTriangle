@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A pair may contain the least element. Each pair always has its join as a possible upper bound, even if the carrier has no greatest element.",
+      "clause": "lattice-and-valuation-domain",
+      "conclusion": "For each such lattice and function, the concluding implication asks for one choice family meeting the stated consistency and triangle conditions.",
+      "definitions": "The lattice supplies meet and join, and the least element supplies the lower endpoint of every complement interval. The valuation is an arbitrary real-valued function at this binder.",
+      "dependencies": "Mathlib supplies the lattice and order interfaces and the real numbers. The decidable equality argument is available classically and supports the bottom branch.",
+      "hypotheses": "The valuation hypotheses follow the binder as premises for the same function. The lattice assumptions here are sufficient to state every join, meet, and bottom in those premises.",
+      "nonvacuity": "The bounded six-element witness belongs to Lean Type and has the required bottom and lattice instances, so the quantified domain includes the refuting case.",
+      "quantifiers": "The target quantifies over each carrier in Lean Type, its lattice and bottom structure, its decidable equality instance, and every real valuation on that carrier.",
+      "scope_and_credit": "The original question is the third bullet of Section Eight by Costin Bădică and Amelia Bădică. The universe and equality instance specify Lean representation choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom value is zero. If at least one input differs from bottom, its join also differs from bottom and the required strict positivity gives a nonzero denominator.",
+      "clause": "valuation-conditions",
+      "conclusion": "These premises qualify the real valuation for the triangle claim, with the same function in the numerator and denominator of each distance.",
+      "definitions": "Monotone is order preservation and the displayed submodular formula compares the sum at join and meet with the sum at the original two elements.",
+      "dependencies": "The nonnegativity and submodularity conventions are in Definition Three and Equations Four and Six. Theorem Three and Equation Forty-Two supply the normalization and quotient context.",
+      "hypotheses": "The five valuation premises require nonnegative values, positivity off bottom, monotonicity, the submodular inequality in the stated direction, and value zero at bottom.",
+      "nonvacuity": "The registered six-element witness has a valuation satisfying all five conditions, with value zero at bottom and positive values at all other elements.",
+      "quantifiers": "Nonnegativity and strict positivity away from the least element range over every lattice element. The submodular inequality ranges over every ordered pair of elements.",
+      "scope_and_credit": "The paper calls the function positive and defines that to mean nonnegative. Strict positivity off bottom is the domain convention used to make its displayed quotient defined as a real fraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the lower endpoint the complement is the upper endpoint, and at the upper endpoint the complement is bottom, including when the interval is a singleton.",
+      "clause": "admissible-complements",
+      "conclusion": "Admissibility gives all three complement properties simultaneously for every interval entry and is imposed on both the premise family and the concluding family.",
+      "definitions": "An admissible complement lies at or below the interval bound, has meet equal to bottom with the element, and has join equal to that bound with the element.",
+      "dependencies": "Proposition Four uses complements in the interval from bottom to an allowed bound. The target expresses their order, meet and join properties directly with Mathlib notation.",
+      "hypotheses": "The domain of the family includes a proof of the element being at or below the interval bound. The explicit upper bound and the ambient least element put the chosen complement in the interval.",
+      "nonvacuity": "The complement pairing described in the Blueprint gives an admissible family for the six-element witness, including its forced interval choices.",
+      "quantifiers": "One family assigns a complement to every element in every principal interval, ranging over each ordered pair with the element below its chosen interval bound.",
+      "scope_and_credit": "The Bădică and Bădică article supplies the local complement definition. A family of chosen complements retains that definition on lattices with nonunique complements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal inputs the meet with the chosen complement is bottom, so both directed differences and their join are bottom.",
+      "clause": "ordered-and-symmetric-difference",
+      "conclusion": "The resulting element is the symmetric difference whose valuation forms the numerator in the distance formula.",
+      "definitions": "The ordered difference meets the first element with the complement of the second. The symmetric difference joins the directed difference with the analogous difference for the reversed pair.",
+      "dependencies": "Equation Forty-One supplies these two operations, and the complement identity in Proposition Four supplies the meet with bottom in the equal-input case.",
+      "hypotheses": "The condition that the join lies below the bound implies each input lies below that bound. Lean uses the right-operand inequality inside the definition and commutes the join for the reversed call.",
+      "nonvacuity": "Taking the pair join as the bound makes these definitions available for every pair as soon as the chosen admissible family is supplied.",
+      "quantifiers": "For any ordered pair and any upper bound of its join, use the same fixed choice family for both of the directed differences.",
+      "scope_and_credit": "This is the complement-based construction in Section Five of the Bădică and Bădică paper. The subscript on the ordered difference records the temporary bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality also covers equal ambient bounds. For any pair, its join supplies a bound against which any other allowed bound can be compared.",
+      "clause": "upper-bound-independence",
+      "conclusion": "The two ordered differences and their join can be taken at any allowed bound, so their values and the resulting distance agree across all allowed bounds.",
+      "definitions": "The equality compares the two lattice elements obtained by meeting the first input with the chosen complement of the second input at the two bounds.",
+      "dependencies": "Equation Thirty-Eight and Proposition Four establish the equality in the distributive setting. The target directly requires that equality of its choice family.",
+      "hypotheses": "The same pair join must lie below each compared bound. Independence is an explicit predicate on families when the distributive lattice hypothesis is relaxed.",
+      "nonvacuity": "The cited witness has a chosen family satisfying this predicate, as used explicitly by the fixed refutation to introduce the premise family.",
+      "quantifiers": "For a fixed family, every ordered pair of lattice elements and every two upper bounds of its join are quantified universally.",
+      "scope_and_credit": "The original equation is due to Costin Bădică and Amelia Bădică. Requiring its conclusion on a chosen family implements formula consistency in the extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom pair uses the zero branch regardless of its bound. A pair with one nonbottom input uses the quotient branch even when the other input is bottom.",
+      "clause": "piecewise-distance",
+      "conclusion": "The definition gives the same real-valued expression as Equation Forty-Two, including its explicit branch for the pair of bottom elements.",
+      "definitions": "The first branch returns zero at the pair of bottom elements. The second evaluates the symmetric difference and divides by the valuation evaluated at the join of the two inputs.",
+      "dependencies": "The distance uses the locally defined symmetric difference, real division, and decidable equality for bottom. Equation Forty-Two provides the source formula.",
+      "hypotheses": "The second branch has positive denominator because its pair join is nonbottom and the valuation is strictly positive away from bottom.",
+      "nonvacuity": "Both branches have instances in the fixed finite lattice. In particular, the distinct-atom edges in the cited refutation use the positive quotient branch.",
+      "quantifiers": "The distance definition applies to every pair with a supplied allowed bound, once the valuation and the choice family have been fixed.",
+      "scope_and_credit": "The distance formula is attributed to Section Five of the original paper. The frozen target takes its triangle inequality as the proof obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The chosen family is fixed when some or all elements of a triple coincide or are bottom. Every triple still has a common allowable bound given by its three-way join.",
+      "clause": "existential-choice",
+      "conclusion": "The conclusion asks for one globally usable family and demands that the same family realize the triangle inequality at every triple and choice of bounds.",
+      "definitions": "Both occurrences of the choice condition are the conjunction of admissibility with independence of all ordered differences from the ambient bound.",
+      "dependencies": "The frozen premise and conclusion use the same choice predicates. The fixed Blueprint records the existential interpretation for the source question with nonunique complements.",
+      "hypotheses": "The conditional applies under all the valuation premises and when at least one family makes the pairwise formula consistent throughout the lattice.",
+      "nonvacuity": "The finite refuting lattice admits a consistent family, so the premise holds. The fixed refutation addresses all admissible families and yields a failure for the family in the conclusion.",
+      "quantifiers": "An admissible bound-independent family exists in the premise. The conclusion existentially chooses a family before quantifying over the triples and their allowed bounds.",
+      "scope_and_credit": "The Bădică and Bădică question is the original extension question. The explicit existential handling of nonunique complements is the interpretation documented by Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the all-bottom triple every term is zero. The formula is total on every other triple because an edge uses either the zero branch or a positive denominator.",
+      "clause": "triangle-inequality",
+      "conclusion": "The first-to-third distance is at most the sum of the first-to-second and second-to-third distances. This is the direction of the original triangle condition.",
+      "definitions": "The three distances are evaluated on the first and third inputs, the first and second inputs, and the second and third inputs, with their respective bounds.",
+      "dependencies": "The inequality uses the previously defined real-valued distance. Independence permits the single common bound used in the proof of Theorem Three or separate bounds as in Lean.",
+      "hypotheses": "The six lattice arguments include the three vertices and their independent edge bounds. Each bound comes with a proof that it is above its corresponding pair join.",
+      "nonvacuity": "The fixed counterexample supplies triples of distinct atoms whose edge bounds may all be top and whose sum of two edge distances is strictly below the remaining distance.",
+      "quantifiers": "For the same selected family, quantify universally over all three points and over each of the three bounds subject to the matching pair-join inequalities.",
+      "scope_and_credit": "The question on page twelve extends the triangle result of Theorem Three by the original authors. The fixed Trureturing result supplies the later negative answer for the recorded interpretation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ed6f9b6cc1a623bbec4e3611c13f979253026281e4292aa201c6752cf5be54aa",
+  "repository": "lean4human/L4H-20261213-080209-CDE1-BadicaSymmetricDifferenceJaccardTriangle",
+  "reviewer_operation": "site-review-oW9YIjDqrVydI5DJsfvdjP05WFeEQhOVlYMSlrrsI_I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement follows the third bullet of Section Eight on page twelve back to Definition Three, Proposition Four, Equations Thirty-Eight, Forty-One and Forty-Two, and Theorem Three of the original paper. The clauses account for the lattice and function domains, all valuation premises, complement choice and upper-bound independence, both difference operations, both distance branches, and the conditional existence of a family satisfying every triangle at every allowed bound. The nonunique-complement interpretation is explicit, follows the fixed Blueprint, and preserves the paper formula on its defined domain. The original authors own the question and distributive theorem. Trureturing receives credit for the subsequent six-element disproof.",
+  "source_digest": "2519254fe6026aec3476a5c99a6c34346c85c028d587ce17176e1916efb9e1b3",
+  "target_id": "proposition"
+}

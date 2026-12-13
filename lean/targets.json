@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5820c86b2e2a35ac02eecb1f261462ad7a40f8d8c4042f75f880bdd047272997",
-      "source": {
-        "revision": "4db4c9ba3575feb55d2deb4460b497eff27e0182",
-        "path": "README.md",
-        "sha256": "2519254fe6026aec3476a5c99a6c34346c85c028d587ce17176e1916efb9e1b3",
-        "authors": [
-          "Costin Bădică",
-          "Amelia Bădică"
-        ],
-        "locator": "Page 12, Section Eight, third bullet, Arbitrary lattices for submodular valuations.",
-        "prior_credit": "The authors proved the triangle inequality for sectionally complemented distributive lattices in Theorem Three. Trureturing gave a six-element counterexample valid for every admissible complement assignment."
-      },
       "reading": {
         "en": {
           "statement": "For an admissible complement assignment with upper-bound-independent differences, take any $U\\ge A\\vee B$ and define\n$$\nD_U(A,B)=A\\wedge\\kappa_U(B),\\qquad A\\mathbin{\\Delta}B=D_U(A,B)\\vee D_U(B,A).\n$$\n\nThe symmetric-difference Jaccard formula is\n$$\nd_{f,\\Delta}(A,B)=\n\\begin{cases}\n0 & \\text{if } A=B=\\bot,\\\\\n\\dfrac{f(A\\mathbin{\\Delta}B)}{f(A\\vee B)} & \\text{otherwise}.\n\\end{cases}\n$$\n\nWhenever there is an admissible assignment with upper-bound-independent differences, does there exist such an assignment for which\n$$\nd_{f,\\Delta}(A,C)\\le d_{f,\\Delta}(A,B)+d_{f,\\Delta}(B,C)\n$$\nfor every $A,B,C\\in L$ and every allowed upper bound on each of the three pairs?",
@@ -36,7 +23,44 @@
           "title": "任意格上对称差型 Jaccard 距离的三角不等式",
           "value": "本题考察用补元定义对称差时，次模赋值能否在去掉分配律的格上保证 Jaccard 三角不等式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The all-bottom triple gives zero on all three edges. A pair with exactly one bottom element has nonbottom join and positive denominator, like every other pair outside the bottom branch. For every pair the join itself is an allowable bound.",
+        "correspondence": {
+          "conclusion": "For every lattice and valuation under these assumptions, the existence of a consistent choice family is the premise. The conclusion asks for one consistent choice family on that lattice for which every ordered triple satisfies the triangle inequality with every allowed bound on each edge.",
+          "correspondence": "The local Lean definitions implement the paper formulas with the complement family made explicit. The argument for each edge is its own upper bound and proof that it bounds the join. Upper-bound independence for both ordered differences makes separate bounds equivalent to a common bound.",
+          "definitions": "Proposition Four and Equation Thirty-Eight give the consistency across interval bounds. Equation Forty-One defines the two ordered differences and their join. Equation Forty-Two defines the zero bottom-pair value and the real quotient with the valuation of the join as denominator.",
+          "hypotheses": "The target retains a least element and the assumptions of nonnegativity, monotonicity, submodularity, and normalization at the least element. Strict positivity at every other element implements the domain of the quotient. Admissible complement choices satisfy the interval, meet, and join identities.",
+          "reviewer": "site-review-oW9YIjDqrVydI5DJsfvdjP05WFeEQhOVlYMSlrrsI_I",
+          "scope": "The paper leaves the quantifier for nonunique complements implicit. The target adopts the existential interpretation recorded in the Trureturing Blueprint and checks the triangle inequality of Theorem Three. The formal universal statement uses Lean Type and the cited counterexample belongs to that universe.",
+          "source_statement": "The 18 August 2026 version of the Bădică and Bădică paper asks on page 12, Section Eight, third bullet, whether the symmetric-difference Jaccard triangle inequality from Section Five extends to arbitrary lattices."
+        },
+        "dependencies": "The frozen target imports Mathlib and states its definitions and hypotheses locally. The Bădică and Bădică results identify the formulas and the previously settled distributive case. The fixed Trureturing theorem is used separately to derive the negation of the frozen target.",
+        "domains": "The lattice has a least element, meet and join. The valuation takes real values. The Lean decidable equality parameter is classically available and implements the bottom-pair test. A global greatest element is unnecessary because every pair has its join.",
+        "evidence": {
+          "audit_sha256": "c005c9b7138f10e17dca2b01dec4f35014a9b4fb1d44c8daf654064f1447cd29",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ed6f9b6cc1a623bbec4e3611c13f979253026281e4292aa201c6752cf5be54aa"
+        },
+        "nonvacuity": "The fixed six-element witness has an admissible family that is independent of the chosen bounds and a valuation satisfying all the hypotheses. The existence premise therefore holds in the same model where every admissible family fails a triangle inequality.",
+        "preparer": "site-publication-4db4c9ba3575feb55d2deb4460b497eff27e0182",
+        "reviewer": "site-review-oW9YIjDqrVydI5DJsfvdjP05WFeEQhOVlYMSlrrsI_I",
+        "source_sha256": "2519254fe6026aec3476a5c99a6c34346c85c028d587ce17176e1916efb9e1b3",
+        "target_digest": "5820c86b2e2a35ac02eecb1f261462ad7a40f8d8c4042f75f880bdd047272997"
+      },
+      "source": {
+        "authors": [
+          "Costin Bădică",
+          "Amelia Bădică"
+        ],
+        "locator": "Page 12, Section Eight, third bullet, Arbitrary lattices for submodular valuations.",
+        "path": "README.md",
+        "prior_credit": "The authors proved the triangle inequality for sectionally complemented distributive lattices in Theorem Three. Trureturing gave a six-element counterexample valid for every admissible complement assignment.",
+        "revision": "4db4c9ba3575feb55d2deb4460b497eff27e0182",
+        "sha256": "2519254fe6026aec3476a5c99a6c34346c85c028d587ce17176e1916efb9e1b3"
+      },
+      "state": "ready",
+      "target_digest": "5820c86b2e2a35ac02eecb1f261462ad7a40f8d8c4042f75f880bdd047272997"
     }
   }
 }
