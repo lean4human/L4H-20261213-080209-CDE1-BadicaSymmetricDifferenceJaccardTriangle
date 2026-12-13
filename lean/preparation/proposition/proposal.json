@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $L$ be a lattice with bottom $\\bot$, with meet $\\wedge$ and join $\\vee$. Let $f\\colon L\\to\\mathbb{R}$ be nonnegative, monotone and submodular, with $f(\\bot)=0$ and $f(X)>0$ for $X\\ne\\bot$. Submodularity means",
+      "id": "lattice-and-valuation-domain",
+      "lean_fragment": "  ∀ (L : Type) [Lattice L] [OrderBot L] [DecidableEq L] (f : L → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L$ be a lattice with bottom $\\bot$, with meet $\\wedge$ and join $\\vee$. Let $f\\colon L\\to\\mathbb{R}$ be nonnegative, monotone and submodular, with $f(\\bot)=0$ and $f(X)>0$ for $X\\ne\\bot$. Submodularity means\n$$\nf(X\\vee Y)+f(X\\wedge Y)\\le f(X)+f(Y)\\qquad(X,Y\\in L).\n$$\nStrict positivity away from the bottom makes the quotient defined on every pair other than the bottom pair.",
+      "id": "valuation-conditions",
+      "lean_fragment": "    (∀ x : L, 0 ≤ f x) →\n    (∀ x : L, x ≠ ⊥ → 0 < f x) →\n    Monotone f →\n    (∀ x y : L, f (x ⊔ y) + f (x ⊓ y) ≤ f x + f y) →\n    f ⊥ = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An admissible family chooses a complement $\\kappa_U(X)$ of $X$ in $[\\bot,U]$ for every $X\\le U$. The chosen element obeys\n$$\n\\kappa_U(X)\\le U,\\qquad X\\wedge\\kappa_U(X)=\\bot,\\qquad X\\vee\\kappa_U(X)=U.\n$$",
+      "id": "admissible-complements",
+      "lean_fragment": "    let ComplementChoice := (a u : L) → a ≤ u → L\n    let admissible (choose : ComplementChoice) : Prop :=\n      ∀ (a u : L) (h : a ≤ u),\n        choose a u h ≤ u ∧ a ⊓ choose a u h = ⊥ ∧ a ⊔ choose a u h = u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an admissible complement assignment with upper-bound-independent differences, take any $U\\ge A\\vee B$ and define\n$$\nD_U(A,B)=A\\wedge\\kappa_U(B),\\qquad A\\mathbin{\\Delta}B=D_U(A,B)\\vee D_U(B,A).\n$$",
+      "id": "ordered-and-symmetric-difference",
+      "lean_fragment": "    let differenceAt (choose : ComplementChoice) (a b u : L) (h : a ⊔ b ≤ u) : L :=\n      a ⊓ choose b u (le_sup_right.trans h)\n    let upperBoundIndependent (choose : ComplementChoice) : Prop :=\n      ∀ (a b u v : L) (hu : a ⊔ b ≤ u) (hv : a ⊔ b ≤ v),\n        differenceAt choose a b u hu = differenceAt choose a b v hv\n    let symmDiffAt (choose : ComplementChoice) (a b u : L) (h : a ⊔ b ≤ u) : L :=\n      differenceAt choose a b u h ⊔ differenceAt choose b a u (sup_comm a b ▸ h)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require the ordered difference to be independent of the ambient upper bound. For all $A,B,U,V\\in L$ with $A\\vee B\\le U$ and $A\\vee B\\le V$, require\n$$\nA\\wedge\\kappa_U(B)=A\\wedge\\kappa_V(B).\n$$\nThe choice hypothesis makes the formula meaningful where complements can be nonunique.",
+      "id": "upper-bound-independence",
+      "lean_fragment": "    let upperBoundIndependent (choose : ComplementChoice) : Prop :=\n      ∀ (a b u v : L) (hu : a ⊔ b ≤ u) (hv : a ⊔ b ≤ v),\n        differenceAt choose a b u hu = differenceAt choose a b v hv",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The symmetric-difference Jaccard formula is\n$$\nd_{f,\\Delta}(A,B)=\n\\begin{cases}\n0 & \\text{if } A=B=\\bot,\\\\\n\\dfrac{f(A\\mathbin{\\Delta}B)}{f(A\\vee B)} & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "piecewise-distance",
+      "lean_fragment": "    let distanceAt (choose : ComplementChoice) (a b u : L) (h : a ⊔ b ≤ u) : ℝ :=\n      if a = ⊥ ∧ b = ⊥ then 0 else f (symmDiffAt choose a b u h) / f (a ⊔ b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Whenever there is an admissible assignment with upper-bound-independent differences, does there exist such an assignment for which\n$$\nd_{f,\\Delta}(A,C)\\le d_{f,\\Delta}(A,B)+d_{f,\\Delta}(B,C)\n$$\nfor every $A,B,C\\in L$ and every allowed upper bound on each of the three pairs?",
+      "id": "existential-choice",
+      "lean_fragment": "    (∃ choose : ComplementChoice, admissible choose ∧ upperBoundIndependent choose) →\n    ∃ choose : ComplementChoice, admissible choose ∧ upperBoundIndependent choose ∧\n      ∀ (a b c u v w : L) (hab : a ⊔ b ≤ u) (hbc : b ⊔ c ≤ v) (hac : a ⊔ c ≤ w),\n        distanceAt choose a c w hac ≤\n          distanceAt choose a b u hab + distanceAt choose b c v hbc",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Whenever there is an admissible assignment with upper-bound-independent differences, does there exist such an assignment for which\n$$\nd_{f,\\Delta}(A,C)\\le d_{f,\\Delta}(A,B)+d_{f,\\Delta}(B,C)\n$$\nfor every $A,B,C\\in L$ and every allowed upper bound on each of the three pairs?",
+      "id": "triangle-inequality",
+      "lean_fragment": "      ∀ (a b c u v w : L) (hab : a ⊔ b ≤ u) (hbc : b ⊔ c ≤ v) (hac : a ⊔ c ≤ w),\n        distanceAt choose a c w hac ≤\n          distanceAt choose a b u hab + distanceAt choose b c v hbc",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4db4c9ba3575feb55d2deb4460b497eff27e0182",
+  "reading": {
+    "en": {
+      "contribution": "The target spells out a consistent choice as one complement per element of each interval starting at the bottom, with ordered differences independent of the upper bound. Whenever such a family exists, the target asks whether some such family gives all triangle inequalities for the stated real-valued functions.",
+      "credit": "Costin Bădică and Amelia Bădică proved the distributive case in Theorem Three and asked the extension question in the third bullet of Section Eight. Trureturing specified the existential interpretation for nonunique complements and supplied a six-element counterexample that defeats every admissible choice.",
+      "motivation": "The authors ask whether the triangle inequality for the complement-based Jaccard distance survives when distributivity and the sectional-complementation axiom are dropped wherever a consistent choice of complements still defines the formula.",
+      "statement": "For an admissible complement assignment with upper-bound-independent differences, take any $U\\ge A\\vee B$ and define\n$$\nD_U(A,B)=A\\wedge\\kappa_U(B),\\qquad A\\mathbin{\\Delta}B=D_U(A,B)\\vee D_U(B,A).\n$$\n\nThe symmetric-difference Jaccard formula is\n$$\nd_{f,\\Delta}(A,B)=\n\\begin{cases}\n0 & \\text{if } A=B=\\bot,\\\\\n\\dfrac{f(A\\mathbin{\\Delta}B)}{f(A\\vee B)} & \\text{otherwise}.\n\\end{cases}\n$$\n\nWhenever there is an admissible assignment with upper-bound-independent differences, does there exist such an assignment for which\n$$\nd_{f,\\Delta}(A,C)\\le d_{f,\\Delta}(A,B)+d_{f,\\Delta}(B,C)\n$$\nfor every $A,B,C\\in L$ and every allowed upper bound on each of the three pairs?",
+      "title": "The symmetric-difference Jaccard triangle inequality on arbitrary lattices"
+    },
+    "zh": {
+      "contribution": "目标明确要求在从最小元起的每个区间内为每个元素选择补元，并要求有序差与区间上界无关。只要存在这样的选择族，就询问能否选到一族，使给定类型的实值赋值满足所有三角不等式。",
+      "credit": "Costin Bădică 和 Amelia Bădică 在定理三证明了分配情形，并在第八节第三条提出推广问题。Trureturing 明确了非唯一补元的存在性解释，给出一个六元格反例，其中每个容许补元选择都出现严格的三角不等式违例。",
+      "motivation": "原作者在有截面补的分配格上证明了对称差型 Jaccard 距离的三角不等式，并询问在撤去这些结构公理而仍能通过一致的补元选择定义公式时，三角不等式是否继续成立。",
+      "statement": "给定一个容许的补元选择族，其有序差与上界无关。取任意 $U\\ge A\\vee B$，定义\n$$\nD_U(A,B)=A\\wedge\\kappa_U(B),\\qquad A\\mathbin{\\Delta}B=D_U(A,B)\\vee D_U(B,A).\n$$\n\n对称差型 Jaccard 公式为\n$$\nd_{f,\\Delta}(A,B)=\n\\begin{cases}\n0 & \\text{若 } A=B=\\bot,\\\\\n\\dfrac{f(A\\mathbin{\\Delta}B)}{f(A\\vee B)} & \\text{其余情形}.\n\\end{cases}\n$$\n\n只要存在一个使有序差与上界无关的容许选择族，是否就能选出这样的选择族，使得对任意 $A,B,C\\in L$ 及三对元素各自的任意允许上界，都有\n$$\nd_{f,\\Delta}(A,C)\\le d_{f,\\Delta}(A,B)+d_{f,\\Delta}(B,C)?\n$$",
+      "title": "任意格上对称差型 Jaccard 距离的三角不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-080209-CDE1-BadicaSymmetricDifferenceJaccardTriangle",
+  "review_scope": {
+    "boundary_cases": "The all-bottom triple gives zero on all three edges. A pair with exactly one bottom element has nonbottom join and positive denominator, like every other pair outside the bottom branch. For every pair the join itself is an allowable bound.",
+    "correspondence": {
+      "conclusion": "For every lattice and valuation under these assumptions, the existence of a consistent choice family is the premise. The conclusion asks for one consistent choice family on that lattice for which every ordered triple satisfies the triangle inequality with every allowed bound on each edge.",
+      "correspondence": "The local Lean definitions implement the paper formulas with the complement family made explicit. The argument for each edge is its own upper bound and proof that it bounds the join. Upper-bound independence for both ordered differences makes separate bounds equivalent to a common bound.",
+      "definitions": "Proposition Four and Equation Thirty-Eight give the consistency across interval bounds. Equation Forty-One defines the two ordered differences and their join. Equation Forty-Two defines the zero bottom-pair value and the real quotient with the valuation of the join as denominator.",
+      "hypotheses": "The target retains a least element and the assumptions of nonnegativity, monotonicity, submodularity, and normalization at the least element. Strict positivity at every other element implements the domain of the quotient. Admissible complement choices satisfy the interval, meet, and join identities.",
+      "reviewer": "site-review-oW9YIjDqrVydI5DJsfvdjP05WFeEQhOVlYMSlrrsI_I",
+      "scope": "The paper leaves the quantifier for nonunique complements implicit. The target adopts the existential interpretation recorded in the Trureturing Blueprint and checks the triangle inequality of Theorem Three. The formal universal statement uses Lean Type and the cited counterexample belongs to that universe.",
+      "source_statement": "The 18 August 2026 version of the Bădică and Bădică paper asks on page 12, Section Eight, third bullet, whether the symmetric-difference Jaccard triangle inequality from Section Five extends to arbitrary lattices."
+    },
+    "dependencies": "The frozen target imports Mathlib and states its definitions and hypotheses locally. The Bădică and Bădică results identify the formulas and the previously settled distributive case. The fixed Trureturing theorem is used separately to derive the negation of the frozen target.",
+    "domains": "The lattice has a least element, meet and join. The valuation takes real values. The Lean decidable equality parameter is classically available and implements the bottom-pair test. A global greatest element is unnecessary because every pair has its join.",
+    "nonvacuity": "The fixed six-element witness has an admissible family that is independent of the chosen bounds and a valuation satisfying all the hypotheses. The existence premise therefore holds in the same model where every admissible family fails a triangle inequality.",
+    "preparer": "site-publication-4db4c9ba3575feb55d2deb4460b497eff27e0182",
+    "reviewer": "site-review-oW9YIjDqrVydI5DJsfvdjP05WFeEQhOVlYMSlrrsI_I",
+    "source_sha256": "2519254fe6026aec3476a5c99a6c34346c85c028d587ce17176e1916efb9e1b3",
+    "target_digest": "5820c86b2e2a35ac02eecb1f261462ad7a40f8d8c4042f75f880bdd047272997"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Costin Bădică",
+      "Amelia Bădică"
+    ],
+    "locator": "Page 12, Section Eight, third bullet, Arbitrary lattices for submodular valuations.",
+    "path": "README.md",
+    "prior_credit": "The authors proved the triangle inequality for sectionally complemented distributive lattices in Theorem Three. Trureturing gave a six-element counterexample valid for every admissible complement assignment.",
+    "revision": "4db4c9ba3575feb55d2deb4460b497eff27e0182",
+    "sha256": "2519254fe6026aec3476a5c99a6c34346c85c028d587ce17176e1916efb9e1b3"
+  },
+  "source_digest": "2519254fe6026aec3476a5c99a6c34346c85c028d587ce17176e1916efb9e1b3",
+  "sources": {
+    "README.md": {
+      "sha256": "2519254fe6026aec3476a5c99a6c34346c85c028d587ce17176e1916efb9e1b3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (L : Type) [Lattice L] [OrderBot L] [DecidableEq L] (f : L → ℝ),\n    let ComplementChoice := (a u : L) → a ≤ u → L\n    let admissible (choose : ComplementChoice) : Prop :=\n      ∀ (a u : L) (h : a ≤ u),\n        choose a u h ≤ u ∧ a ⊓ choose a u h = ⊥ ∧ a ⊔ choose a u h = u\n    let differenceAt (choose : ComplementChoice) (a b u : L) (h : a ⊔ b ≤ u) : L :=\n      a ⊓ choose b u (le_sup_right.trans h)\n    let upperBoundIndependent (choose : ComplementChoice) : Prop :=\n      ∀ (a b u v : L) (hu : a ⊔ b ≤ u) (hv : a ⊔ b ≤ v),\n        differenceAt choose a b u hu = differenceAt choose a b v hv\n    let symmDiffAt (choose : ComplementChoice) (a b u : L) (h : a ⊔ b ≤ u) : L :=\n      differenceAt choose a b u h ⊔ differenceAt choose b a u (sup_comm a b ▸ h)\n    let distanceAt (choose : ComplementChoice) (a b u : L) (h : a ⊔ b ≤ u) : ℝ :=\n      if a = ⊥ ∧ b = ⊥ then 0 else f (symmDiffAt choose a b u h) / f (a ⊔ b)\n    (∀ x : L, 0 ≤ f x) →\n    (∀ x : L, x ≠ ⊥ → 0 < f x) →\n    Monotone f →\n    (∀ x y : L, f (x ⊔ y) + f (x ⊓ y) ≤ f x + f y) →\n    f ⊥ = 0 →\n    (∃ choose : ComplementChoice, admissible choose ∧ upperBoundIndependent choose) →\n    ∃ choose : ComplementChoice, admissible choose ∧ upperBoundIndependent choose ∧\n      ∀ (a b c u v w : L) (hab : a ⊔ b ≤ u) (hbc : b ⊔ c ≤ v) (hac : a ⊔ c ≤ w),\n        distanceAt choose a c w hac ≤\n          distanceAt choose a b u hab + distanceAt choose b c v hbc\n",
+    "state": "preparing",
+    "target_digest": "5820c86b2e2a35ac02eecb1f261462ad7a40f8d8c4042f75f880bdd047272997"
+  },
+  "target_id": "proposition"
+}
